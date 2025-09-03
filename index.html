@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match + 1: Building Connection Through Radical Openness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #5EEAD4;
+            --deep-teal: #14B8A6;
+            --sage-green: #87A878;
+            --soft-sage: #A8C09A;
+            --warm-rose: #FDA4AF;
+            --soft-coral: #F4A09C;
+            --soft-purple: #C084FC;
+            --gentle-lavender: #B19CD9;
+            --calm-blue: #93C5FD;
+            --sky-blue: #87CEEB;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --warm-gray: #6B6B6B;
+            --pearl: #F8FAFC;
+            --cream: #FFF8E7;
+            --gradient-calm: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-nature: linear-gradient(135deg, #5EEAD4 0%, #93C5FD 100%);
+            --gradient-warm: linear-gradient(135deg, #FDA4AF 0%, #C084FC 100%);
+            --gradient-earth: linear-gradient(135deg, #87A878 0%, #7BA7BC 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating background elements */
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .bg-circle1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-teal);
+            top: -100px;
+            right: -100px;
+        }
+
+        .bg-circle2 {
+            width: 400px;
+            height: 400px;
+            background: var(--soft-purple);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -5s;
+        }
+
+        .bg-circle3 {
+            width: 250px;
+            height: 250px;
+            background: var(--warm-rose);
+            top: 50%;
+            right: 10%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: var(--gradient-calm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            color: var(--slate);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            background: white;
+            border: 2px solid transparent;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .nav-pill.active {
+            background: var(--gradient-nature);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-nature);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+        }
+
+        .card h2 {
+            color: var(--midnight);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-nature);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        /* Intimacy Scale */
+        .scale-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .scale-item {
+            background: linear-gradient(135deg, var(--pearl) 0%, white 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .scale-item:hover {
+            transform: translateX(10px);
+            border-color: var(--primary-teal);
+            box-shadow: 0 5px 20px rgba(94, 234, 212, 0.2);
+        }
+
+        .scale-item.active {
+            background: linear-gradient(135deg, rgba(94, 234, 212, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+            border-color: var(--deep-teal);
+        }
+
+        .scale-number {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-warm);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .scale-content h3 {
+            color: var(--deep-teal);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .scale-content p {
+            color: var(--slate);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .scale-examples {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(94, 234, 212, 0.2);
+            display: none;
+        }
+
+        .scale-item.active .scale-examples {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Practice Cards */
+        .practice-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .practice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-warm);
+        }
+
+        .scenario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .scenario-type {
+            background: linear-gradient(135deg, rgba(192, 132, 252, 0.1) 0%, rgba(253, 164, 175, 0.1) 100%);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--deep-teal);
+            font-weight: 600;
+        }
+
+        .scenario-number {
+            color: var(--warm-gray);
+            font-size: 0.9rem;
+        }
+
+        .scenario-content {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(94, 234, 212, 0.05) 0%, rgba(147, 197, 253, 0.05) 100%);
+            border-radius: 16px;
+            margin-bottom: 2rem;
+        }
+
+        .scenario-content h3 {
+            color: var(--midnight);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .their-share {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--soft-coral);
+            margin-bottom: 1.5rem;
+        }
+
+        .their-share strong {
+            color: var(--deep-teal);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .response-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .response-btn {
+            background: white;
+            border: 2px solid rgba(94, 234, 212, 0.3);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .response-btn:hover {
+            border-color: var(--primary-teal);
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(94, 234, 212, 0.2);
+        }
+
+        .response-btn.correct {
+            background: linear-gradient(135deg, rgba(94, 234, 212, 0.2) 0%, rgba(135, 168, 120, 0.2) 100%);
+            border-color: var(--sage-green);
+        }
+
+        .response-btn.incorrect {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.2) 0%, rgba(244, 160, 156, 0.2) 100%);
+            border-color: var(--warm-rose);
+        }
+
+        .response-level {
+            display: inline-block;
+            background: var(--gradient-nature);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .feedback {
+            display: none;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(94, 234, 212, 0.1) 100%);
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback h4 {
+            color: var(--deep-teal);
+            margin-bottom: 0.75rem;
+        }
+
+        .feedback p {
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            background: var(--gradient-nature);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(94, 234, 212, 0.3);
+            margin-top: 1.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(94, 234, 212, 0.4);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(94, 234, 212, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-nature);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+            width: 0%;
+        }
+
+        /* Principles Section */
+        .principle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .principle-card {
+            background: linear-gradient(135deg, var(--pearl) 0%, white 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(94, 234, 212, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .principle-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(94, 234, 212, 0.15);
+        }
+
+        .principle-card h3 {
+            color: var(--deep-teal);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .principle-card p {
+            color: var(--slate);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Personal Topics Section */
+        .personal-topics {
+            width: 100%;
+            padding: 1rem;
+            border: 2px dashed rgba(94, 234, 212, 0.3);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            min-height: 120px;
+            resize: vertical;
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .personal-topics:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            border-style: solid;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.1);
+        }
+
+        .prompt-card {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.1) 0%, rgba(192, 132, 252, 0.1) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+        }
+
+        .prompt-card h3, .prompt-card h4 {
+            color: var(--deep-teal);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .nav-pills { 
+                flex-direction: column; 
+                align-items: center; 
+            }
+            .practice-card { padding: 1.5rem; }
+            .scale-item { padding: 1rem; }
+            .principle-grid { grid-template-columns: 1fr; }
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.2) 0%, rgba(192, 132, 252, 0.2) 100%);
+            padding: 0.2rem 0.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(147, 197, 253, 0.1) 0%, rgba(94, 234, 212, 0.1) 100%);
+            border-left: 4px solid var(--primary-teal);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .info-box h4 {
+            color: var(--deep-teal);
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="bg-circle bg-circle1"></div>
+    <div class="bg-circle bg-circle2"></div>
+    <div class="bg-circle bg-circle3"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Match + 1</h1>
+            <p class="subtitle">Building Trust Through Graduated Self-Disclosure</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showPage(0)">
+                📖 Learn the Concept
+            </button>
+            <button class="nav-pill" onclick="showPage(1)">
+                🎯 Practice Scenarios
+            </button>
+            <button class="nav-pill" onclick="showPage(2)">
+                💭 Find Your Topics
+            </button>
+        </div>
+
+        <!-- Page 1: Psychoeducation -->
+        <div class="page active" id="page1">
+            <!-- Core Concept -->
+            <div class="card">
+                <h2>
+                    <div class="icon">🤝</div>
+                    What is Match + 1?
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 1.5rem; line-height: 1.7;">
+                    Match + 1 is a simple yet powerful principle: <span class="highlight">we build closeness by revealing personal information gradually</span>. 
+                    When someone shares something with us, we match their level of disclosure and then go one small step deeper.
+                </p>
+                
+                <div class="info-box">
+                    <h4>🔑 The Key Insight</h4>
+                    <p>To form lasting intimate bonds, we must reveal vulnerability. This sends two crucial signals:</p>
+                    <ul style="margin-top: 1rem; margin-left: 1.5rem; color: var(--slate); line-height: 1.8;">
+                        <li><strong>Trust:</strong> "I trust you with my inner world"</li>
+                        <li><strong>Common Humanity:</strong> "We share the same hopes, fears, and struggles"</li>
+                    </ul>
+                </div>
+
+                <div class="principle-grid">
+                    <div class="principle-card">
+                        <h3>✨ Open Expression = Trust</h3>
+                        <p>People who openly express emotions are perceived as more genuine and trustworthy than those who mask their feelings.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>🎭 Context Matters</h3>
+                        <p>Effective expression is always situational. Sometimes restraint is needed; other times, vulnerability is the path to connection.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>📊 Gradual Deepening</h3>
+                        <p>Relationships deepen through incremental steps, not giant leaps. Small, consistent revelations build lasting bonds.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>🌍 Your Unique Style</h3>
+                        <p>There's no "right" way to express yourself. What matters is that your style effectively communicates your intentions and inner experience.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Intimacy Scale -->
+            <div class="card">
+                <h2>
+                    <div class="icon">📊</div>
+                    The Intimacy Scale
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 1.5rem; line-height: 1.7;">
+                    Understanding levels of intimacy helps us gauge where we are in a conversation and where we might go next. Click each level to explore:
+                </p>
+
+                <div class="scale-container">
+                    <div class="scale-item" onclick="toggleScale(this)">
+                        <div class="scale-number">1-2</div>
+                        <div class="scale-content">
+                            <h3>Everyday Events</h3>
+                            <p>Non-emotional topics like the weather, traffic, or taste of food</p>
+                            <div class="scale-examples">
+                                <p style="color: var(--warm-gray); font-size: 0.9rem;">
+                                    <strong>Examples:</strong><br>
+                                    • "Traffic was terrible today"<br>
+                                    • "This coffee is really good"<br>
+                                    • "It's supposed to rain tomorrow"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scale-item" onclick="toggleScale(this)">
+                        <div class="scale-number">3-4</div>
+                        <div class="scale-content">
+                            <h3>Personal Preferences</h3>
+                            <p>Non-emotional opinions about preferences, values, and beliefs</p>
+                            <div class="scale-examples">
+                                <p style="color: var(--warm-gray); font-size: 0.9rem;">
+                                    <strong>Examples:</strong><br>
+                                    • "I love mountain biking"<br>
+                                    • "I prefer working from home"<br>
+                                    • "I think education should be more accessible"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scale-item" onclick="toggleScale(this)">
+                        <div class="scale-number">5-6</div>
+                        <div class="scale-content">
+                            <h3>Private Emotions</h3>
+                            <p>Revealing private feelings or emotional judgments about current topics</p>
+                            <div class="scale-examples">
+                                <p style="color: var(--warm-gray); font-size: 0.9rem;">
+                                    <strong>Examples:</strong><br>
+                                    • "I feel anxious about this presentation"<br>
+                                    • "That comment really hurt my feelings"<br>
+                                    • "I'm excited but also scared about this change"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scale-item" onclick="toggleScale(this)">
+                        <div class="scale-number">7-8</div>
+                        <div class="scale-content">
+                            <h3>Personal History</h3>
+                            <p>Revealing personal thoughts about emotionally significant past events</p>
+                            <div class="scale-examples">
+                                <p style="color: var(--warm-gray); font-size: 0.9rem;">
+                                    <strong>Examples:</strong><br>
+                                    • "My divorce really changed how I view relationships"<br>
+                                    • "Growing up, I always felt like an outsider"<br>
+                                    • "Losing my job last year shook my confidence"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scale-item" onclick="toggleScale(this)">
+                        <div class="scale-number">9</div>
+                        <div class="scale-content">
+                            <h3>Deep Vulnerability</h3>
+                            <p>Expressing intense feelings of affection or desire for intimacy</p>
+                            <div class="scale-examples">
+                                <p style="color: var(--warm-gray); font-size: 0.9rem;">
+                                    <strong>Examples:</strong><br>
+                                    • "I really want to spend more time with you"<br>
+                                    • "Your friendship means the world to me"<br>
+                                    • "I feel most myself when I'm with you"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scale-item" onclick="toggleScale(this)">
+                        <div class="scale-number">10</div>
+                        <div class="scale-content">
+                            <h3>Ultimate Vulnerability</h3>
+                            <p>Expressing love or intense feelings, revealing deep-seated vulnerable emotions</p>
+                            <div class="scale-examples">
+                                <p style="color: var(--warm-gray); font-size: 0.9rem;">
+                                    <strong>Examples:</strong><br>
+                                    • "I love you"<br>
+                                    • "I'm terrified of being abandoned"<br>
+                                    • "You're the most important person in my life"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How to Practice -->
+            <div class="card">
+                <h2>
+                    <div class="icon">🎯</div>
+                    How to Practice Match + 1
+                </h2>
+                
+                <div style="margin-top: 1.5rem;">
+                    <h3 style="color: var(--deep-teal); margin-bottom: 1rem;">Step 1: Listen and Identify</h3>
+                    <p style="color: var(--slate); line-height: 1.7; margin-bottom: 1.5rem;">
+                        Pay attention to what level the other person is sharing at. Are they discussing the weather (Level 1-2) or sharing feelings (Level 5-6)?
+                    </p>
+
+                    <h3 style="color: var(--deep-teal); margin-bottom: 1rem;">Step 2: Match Their Level</h3>
+                    <p style="color: var(--slate); line-height: 1.7; margin-bottom: 1.5rem;">
+                        Respond at a similar level of intimacy. If they share a preference, share one of yours. If they reveal a feeling, reveal one of yours.
+                    </p>
+
+                    <h3 style="color: var(--deep-teal); margin-bottom: 1rem;">Step 3: Plus One</h3>
+                    <p style="color: var(--slate); line-height: 1.7; margin-bottom: 1.5rem;">
+                        Go one small step deeper. Add a bit more vulnerability, emotion, or personal detail - but just a bit. Remember: it's about gradual deepening, not overwhelming disclosure.
+                    </p>
+
+                    <h3 style="color: var(--deep-teal); margin-bottom: 1rem;">Step 4: Observe and Adjust</h3>
+                    <p style="color: var(--slate); line-height: 1.7;">
+                        Watch how they respond. If they match your new level, you can continue. If they pull back, respect their boundary and stay at their comfort level.
+                    </p>
+                </div>
+
+                <div class="info-box" style="margin-top: 2rem;">
+                    <h4>⚠️ Important Reminders</h4>
+                    <ul style="margin-top: 0.75rem; margin-left: 1.5rem; color: var(--slate); line-height: 1.8;">
+                        <li>Match + 1 means revealing about <strong>yourself</strong>, not asking personal questions about others</li>
+                        <li>Closeness takes time - practice with someone multiple times</li>
+                        <li>These are estimates, not rules - trust your intuition</li>
+                        <li>Keep revealing! The more you share, the more likely reciprocation becomes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: Practice Scenarios -->
+        <div class="page" id="page2">
+            <div class="practice-card" id="practiceCard">
+                <div class="scenario-header">
+                    <span class="scenario-type" id="scenarioType">Workplace</span>
+                    <span class="scenario-number">Scenario <span id="currentScenario">1</span> of <span id="totalScenarios">10</span></span>
+                </div>
+
+                <div class="scenario-content">
+                    <h3>Your colleague shares:</h3>
+                    <div class="their-share">
+                        <strong>Them:</strong>
+                        <p id="theirShare">"I had a really tough weekend. My mom's been sick and I spent most of it at the hospital with her."</p>
+                    </div>
+                    
+                    <p style="color: var(--slate); margin-bottom: 1rem;">What's an appropriate Match + 1 response?</p>
+                </div>
+
+                <div class="response-options" id="responseOptions">
+                    <!-- Options will be dynamically inserted -->
+                </div>
+
+                <div class="feedback" id="feedback">
+                    <!-- Feedback will be shown here -->
+                </div>
+
+                <button class="btn" id="nextBtn" style="display: none;" onclick="nextScenario()">
+                    Next Scenario →
+                </button>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <!-- Summary Card (hidden initially) -->
+            <div class="card" id="summaryCard" style="display: none;">
+                <h2>
+                    <div class="icon">🎉</div>
+                    Practice Complete!
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 1.5rem; line-height: 1.7;">
+                    Great job practicing Match + 1! Remember, building connection is a skill that improves with practice.
+                </p>
+                
+                <div class="info-box">
+                    <h4>💡 Key Takeaways</h4>
+                    <ul style="margin-top: 0.75rem; margin-left: 1.5rem; color: var(--slate); line-height: 1.8;">
+                        <li>Match the emotional tone and vulnerability level</li>
+                        <li>Go one small step deeper, not a giant leap</li>
+                        <li>Share about yourself rather than asking questions</li>
+                        <li>Respect boundaries if someone doesn't reciprocate</li>
+                        <li>Practice makes progress - keep building these skills!</li>
+                    </ul>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="resetPractice()">
+                        Practice Again
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Find Your Topics -->
+        <div class="page" id="page3">
+            <div class="card">
+                <h2>
+                    <div class="icon">💭</div>
+                    Discover Your Personal Sharing Topics
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 1.5rem; line-height: 1.7;">
+                    Use these prompts to identify what you might share at each intimacy level. These are your personal "go-to" topics for building connection gradually.
+                </p>
+
+                <div class="info-box">
+                    <h4>💡 How to Use This Section</h4>
+                    <p>For each level, reflect on the prompts and write down 2-3 specific examples from your life. Having these ready makes Match + 1 feel more natural in conversation.</p>
+                </div>
+            </div>
+
+            <!-- Level 1-2 -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="scale-number" style="background: var(--gradient-earth);">1-2</div>
+                    <h2 style="margin: 0;">Everyday Events & Observations</h2>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(94, 234, 212, 0.1) 100%); padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem;">
+                    <p style="color: var(--slate); font-style: italic; margin-bottom: 1rem;">
+                        These are safe, non-emotional topics that anyone can relate to. Perfect for initial interactions or keeping things light.
+                    </p>
+                    
+                    <h4 style="color: var(--deep-teal); margin-bottom: 1rem;">Think about...</h4>
+                    <ul style="color: var(--slate); line-height: 2; list-style: none;">
+                        <li>🌤️ What did you notice about the weather or seasons recently?</li>
+                        <li>🚗 What was your commute or travel like today/this week?</li>
+                        <li>☕ What food or drink have you enjoyed (or not enjoyed) lately?</li>
+                        <li>📺 What movie, show, or event is happening that everyone knows about?</li>
+                        <li>🏙️ What's changing in your neighborhood or city?</li>
+                        <li>📱 What everyday technology frustration did you experience?</li>
+                    </ul>
+                </div>
+
+                <div class="prompt-card" style="background: white; border: 2px dashed rgba(135, 168, 120, 0.3);">
+                    <h4 style="color: var(--sage-green);">Your Level 1-2 Topics:</h4>
+                    <textarea class="personal-topics" placeholder="Example: 'The construction on Main Street has been making traffic terrible' or 'I tried that new coffee shop downtown - pretty good!'"></textarea>
+                </div>
+            </div>
+
+            <!-- Level 3-4 -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="scale-number" style="background: var(--gradient-nature);">3-4</div>
+                    <h2 style="margin: 0;">Personal Preferences & Opinions</h2>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(94, 234, 212, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%); padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem;">
+                    <p style="color: var(--slate); font-style: italic; margin-bottom: 1rem;">
+                        Share what you like, believe, or value without revealing deep emotions. These show personality without vulnerability.
+                    </p>
+                    
+                    <h4 style="color: var(--deep-teal); margin-bottom: 1rem;">Explore your...</h4>
+                    <ul style="color: var(--slate); line-height: 2; list-style: none;">
+                        <li>🎨 What hobbies or activities do you enjoy in your free time?</li>
+                        <li>🎵 What type of music, books, or art speaks to you?</li>
+                        <li>🏞️ What environments make you feel most comfortable (city/nature/home)?</li>
+                        <li>💼 What do you value in your work or career?</li>
+                        <li>🌍 What causes or issues do you care about (without getting too personal)?</li>
+                        <li>🍳 What are your lifestyle preferences (morning person, organizing style, etc.)?</li>
+                        <li>🎯 What are your non-emotional goals or aspirations?</li>
+                    </ul>
+                </div>
+
+                <div class="prompt-card" style="background: white; border: 2px dashed rgba(94, 234, 212, 0.3);">
+                    <h4 style="color: var(--primary-teal);">Your Level 3-4 Topics:</h4>
+                    <textarea class="personal-topics" placeholder="Example: 'I'm really into photography - I love capturing everyday moments' or 'I'm definitely more productive in the morning'"></textarea>
+                </div>
+            </div>
+
+            <!-- Level 5-6 -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="scale-number" style="background: var(--gradient-warm);">5-6</div>
+                    <h2 style="margin: 0;">Current Feelings & Private Emotions</h2>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(253, 164, 175, 0.1) 0%, rgba(192, 132, 252, 0.1) 100%); padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem;">
+                    <p style="color: var(--slate); font-style: italic; margin-bottom: 1rem;">
+                        Share how you're feeling about current situations. This shows emotional awareness and begins building trust.
+                    </p>
+                    
+                    <h4 style="color: var(--deep-teal); margin-bottom: 1rem;">Connect with feelings about...</h4>
+                    <ul style="color: var(--slate); line-height: 2; list-style: none;">
+                        <li>😰 What's making you anxious or stressed right now?</li>
+                        <li>🎉 What are you genuinely excited or hopeful about?</li>
+                        <li>😔 What disappointments are you processing?</li>
+                        <li>🤗 What's bringing you joy or comfort lately?</li>
+                        <li>😤 What frustrations are you dealing with?</li>
+                        <li>🌱 What changes are stirring up mixed emotions?</li>
+                        <li>💭 What are you conflicted or uncertain about?</li>
+                    </ul>
+                </div>
+
+                <div class="prompt-card" style="background: white; border: 2px dashed rgba(253, 164, 175, 0.3);">
+                    <h4 style="color: var(--warm-rose);">Your Level 5-6 Topics:</h4>
+                    <textarea class="personal-topics" placeholder="Example: 'I'm nervous about my performance review next week' or 'I've been feeling really grateful for my friends lately'"></textarea>
+                </div>
+            </div>
+
+            <!-- Level 7-8 -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="scale-number" style="background: var(--gradient-calm);">7-8</div>
+                    <h2 style="margin: 0;">Personal History & Emotional Experiences</h2>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem;">
+                    <p style="color: var(--slate); font-style: italic; margin-bottom: 1rem;">
+                        Share meaningful past experiences that shaped you. This creates deeper understanding and connection.
+                    </p>
+                    
+                    <h4 style="color: var(--deep-teal); margin-bottom: 1rem;">Reflect on your past...</h4>
+                    <ul style="color: var(--slate); line-height: 2; list-style: none;">
+                        <li>🏫 What childhood or school experiences still affect you?</li>
+                        <li>💔 What losses or disappointments have you grown from?</li>
+                        <li>🎓 What achievements came with unexpected emotions?</li>
+                        <li>🔄 What major life transitions changed your perspective?</li>
+                        <li>👥 What relationships (past or present) significantly impacted you?</li>
+                        <li>🏥 What health or family challenges have you faced?</li>
+                        <li>💡 What realizations about yourself were hard to accept?</li>
+                        <li>🛤️ What paths not taken do you sometimes think about?</li>
+                    </ul>
+                </div>
+
+                <div class="prompt-card" style="background: white; border: 2px dashed rgba(102, 126, 234, 0.3);">
+                    <h4 style="color: var(--soft-purple);">Your Level 7-8 Topics:</h4>
+                    <textarea class="personal-topics" placeholder="Example: 'My parents' divorce when I was 15 really changed how I view commitment' or 'Getting laid off two years ago shook my confidence but led me to discover what I really wanted'"></textarea>
+                </div>
+            </div>
+
+            <!-- Level 9-10 -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="scale-number" style="background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);">9-10</div>
+                    <h2 style="margin: 0;">Deep Vulnerability & Core Truths</h2>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 142, 83, 0.1) 100%); padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem;">
+                    <p style="color: var(--slate); font-style: italic; margin-bottom: 1rem;">
+                        Your deepest fears, strongest feelings, and most vulnerable truths. Share these only in your safest relationships.
+                    </p>
+                    
+                    <h4 style="color: var(--deep-teal); margin-bottom: 1rem;">Your core vulnerabilities...</h4>
+                    <ul style="color: var(--slate); line-height: 2; list-style: none;">
+                        <li>❤️ Who do you love deeply and what would you want them to know?</li>
+                        <li>😨 What are your deepest fears about yourself or relationships?</li>
+                        <li>🎭 What parts of yourself do you hide from almost everyone?</li>
+                        <li>💫 What do you most long for in relationships?</li>
+                        <li>🔍 What truths about yourself are hardest to admit?</li>
+                        <li>🛡️ What wounds are you still protecting?</li>
+                        <li>✨ What dreams feel too vulnerable to share?</li>
+                        <li>🌊 What emotions feel too big to express?</li>
+                    </ul>
+                </div>
+
+                <div class="prompt-card" style="background: white; border: 2px dashed rgba(255, 107, 107, 0.3);">
+                    <h4 style="color: #ff6b6b;">Your Level 9-10 Topics (keep these very private):</h4>
+                    <textarea class="personal-topics" placeholder="Example: 'I'm terrified of being abandoned' or 'I love you more than I've ever loved anyone' (Only share with your closest, safest people)"></textarea>
+                </div>
+            </div>
+
+            <!-- Tips Card -->
+            <div class="card">
+                <h2>
+                    <div class="icon">💡</div>
+                    Using Your Personal Topics
+                </h2>
+                
+                <div class="principle-grid">
+                    <div class="principle-card">
+                        <h3>📝 Keep It Fresh</h3>
+                        <p>Update your topics regularly as your life changes. What feels like Level 7 today might be Level 5 in a year.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>🎯 Read the Room</h3>
+                        <p>Even with prepared topics, always gauge the other person's comfort level and the appropriateness of the setting.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>🔄 Practice Gradually</h3>
+                        <p>Start by sharing Level 3-4 topics more often. As you get comfortable, practice moving to 5-6 with trusted friends.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>⚖️ Balance is Key</h3>
+                        <p>Not every conversation needs to go deep. Sometimes staying at Levels 1-4 is perfect for the relationship and context.</p>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 2rem;">
+                    <h4>🌟 Remember: Vulnerability is Strength</h4>
+                    <p>Having these topics ready doesn't make sharing them less genuine. It helps you be intentional about building connection while respecting boundaries - both yours and theirs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scenario data
+        const scenarios = [
+            {
+                type: "Workplace",
+                theirShare: "I had a really tough weekend. My mom's been sick and I spent most of it at the hospital with her.",
+                theirLevel: 7,
+                responses: [
+                    { 
+                        text: "Oh, that's rough. The weather's been nice at least.", 
+                        level: 2, 
+                        correct: false,
+                        feedback: "This response drops to Level 2 (everyday events) when they shared at Level 7 (personal emotional history). This might feel dismissive."
+                    },
+                    { 
+                        text: "I'm so sorry to hear that. I know how hard it is - my dad was hospitalized last year and those hospital visits really take it out of you emotionally.", 
+                        level: 8, 
+                        correct: true,
+                        feedback: "Perfect Match + 1! You matched their emotional vulnerability (Level 7) and went slightly deeper (Level 8) by sharing your own similar experience."
+                    },
+                    { 
+                        text: "That sounds really difficult. Is she going to be okay? What's wrong with her?", 
+                        level: 0, 
+                        correct: false,
+                        feedback: "Remember, Match + 1 is about sharing YOUR experience, not asking questions about theirs. This doesn't reveal any vulnerability."
+                    },
+                    { 
+                        text: "I'm so sorry. Hospitals are the worst - I can't stand the smell and the waiting.", 
+                        level: 4, 
+                        correct: false,
+                        feedback: "This stays at Level 4 (preferences) when they shared Level 7 (emotional history). It doesn't match their vulnerability."
+                    }
+                ]
+            },
+            {
+                type: "Friend",
+                theirShare: "I've been feeling really anxious about this job interview tomorrow.",
+                theirLevel: 6,
+                responses: [
+                    { 
+                        text: "You'll do great! Don't worry about it.", 
+                        level: 0, 
+                        correct: false,
+                        feedback: "This offers reassurance but doesn't share any personal information or match their vulnerability."
+                    },
+                    { 
+                        text: "I totally get that. I always get nervous before big meetings - my stomach gets in knots and I can barely sleep the night before.", 
+                        level: 7, 
+                        correct: true,
+                        feedback: "Great Match + 1! You matched their feeling (Level 6) and added physical/emotional details (Level 7)."
+                    },
+                    { 
+                        text: "Yeah, job interviews are tough. I prefer remote interviews over in-person ones.", 
+                        level: 3, 
+                        correct: false,
+                        feedback: "This drops to Level 3 (preferences) when they shared Level 6 (current emotions). It misses the emotional connection."
+                    },
+                    { 
+                        text: "What company is it with?", 
+                        level: 0, 
+                        correct: false,
+                        feedback: "Questions don't reveal anything about you. Match + 1 requires self-disclosure."
+                    }
+                ]
+            },
+            {
+                type: "New Acquaintance",
+                theirShare: "I love hiking on weekends. There's something about being in nature that just clears my mind.",
+                theirLevel: 4,
+                responses: [
+                    { 
+                        text: "That's cool. The weather has been perfect for hiking lately.", 
+                        level: 2, 
+                        correct: false,
+                        feedback: "This drops to Level 2 (weather) when they shared Level 4 (preferences and values). It doesn't build connection."
+                    },
+                    { 
+                        text: "I feel the same way about running. It's my meditation - when I'm stressed, a good run helps me process everything.", 
+                        level: 5, 
+                        correct: true,
+                        feedback: "Perfect Match + 1! You matched their preference (Level 4) and added emotional context (Level 5)."
+                    },
+                    { 
+                        text: "Where do you usually go hiking?", 
+                        level: 0, 
+                        correct: false,
+                        feedback: "Asking questions doesn't reveal anything about you. Try sharing your own experience instead."
+                    },
+                    { 
+                        text: "I used to love hiking but after I injured my knee last year, I've been too scared to go back. I miss it.", 
+                        level: 7, 
+                        correct: false,
+                        feedback: "This jumps to Level 7 (emotional past event) when they only shared Level 4. It might feel like oversharing for a new acquaintance."
+                    }
+                ]
+            },
+            {
+                type: "Partner",
+                theirShare: "I've been thinking... I don't feel as close to you lately. It's like we're roommates more than partners.",
+                theirLevel: 8,
+                responses: [
+                    { 
+                        text: "We should plan a date night soon.", 
+                        level: 3, 
+                        correct: false,
+                        feedback: "This offers a solution (Level 3) but doesn't match their emotional vulnerability (Level 8). They need emotional connection first."
+                    },
+                    { 
+                        text: "I've been feeling that distance too. Honestly, I've been scared to bring it up because I'm terrified of losing you.", 
+                        level: 9, 
+                        correct: true,
+                        feedback: "Excellent Match + 1! You matched their vulnerability (Level 8) and revealed deeper fear (Level 9)."
+                    },
+                    { 
+                        text: "Work has been really busy for both of us.", 
+                        level: 2, 
+                        correct: false,
+                        feedback: "This deflects to external circumstances (Level 2) instead of matching their emotional vulnerability (Level 8)."
+                    },
+                    { 
+                        text: "What do you think we should do about it?", 
+                        level: 0, 
+                        correct: false,
+                        feedback: "Asking for solutions doesn't reveal your feelings. Match their vulnerability with your own."
+                    }
+                ]
+            },
+            {
+                type: "Family",
+                theirShare: "I'm really proud of getting this promotion, but honestly, I'm also scared I'm not qualified enough.",
+                theirLevel: 6,
+                responses: [
+                    { 
+                        text: "Congratulations! You totally deserve it!", 
+                        level: 0, 
+                        correct: false,
+                        feedback: "While supportive, this doesn't share anything personal or match their vulnerability about fear."
+                    },
+                    { 
+                        text: "Promotions are always stressful at first.", 
+                        level: 3, 
+                        correct: false,
+                        feedback: "This generalizes (Level 3) instead of matching their personal emotional disclosure (Level 6)."
+                    },
+                    { 
+                        text: "I know exactly how you feel. When I got my last big opportunity, I was excited but also had major imposter syndrome for months.", 
+                        level: 7, 
+                        correct: true,
+                        feedback: "Great Match + 1! You matched their mixed emotions (Level 6) and added personal historical context (Level 7)."
+                    },
+                    { 
+                        text: "You're going to do amazing. Don't doubt yourself!", 
+                        level: 0, 
+                        correct: false,
+                        feedback: "Reassurance is kind but doesn't reveal anything about you or match their vulnerability."
+                    }
+                ]
+            },
+            {
+                type: "Dating",
+                theirShare: "I had a really nice time tonight. I haven't felt this comfortable with someone in a while.",
+                theirLevel: 7,
+                responses: [
+                    { 
+                        text: "Yeah, this restaurant is great.", 
+                        level: 2, 
+                        correct: false,
+                        feedback: "This deflects to the environment (Level 2) when they shared emotional vulnerability (Level 7)."
+                    },
+                    { 
+                        text: "Me too! Want to do this again sometime?", 
+                        level: 3, 
+                        correct: false,
+                        feedback: "This expresses interest but doesn't match their emotional vulnerability or share your feelings."
+                    },
+                    { 
+                        text: "I feel the same way. I was actually nervous before tonight, but being with you feels really natural. I'd really like to see you again.", 
+                        level: 8, 
+                        correct: true,
+                        feedback: "Perfect Match + 1! You matched their vulnerability (Level 7) and added your own emotional experience (Level 8)."
+                    },
+                    { 
+                        text: "Thanks, you seem nice too.", 
+                        level: 2, 
+                        correct: false,
+                        feedback: "This minimal response (Level 2) doesn't match their emotional openness (Level 7)."
+                    }
+                ]
+            },
+            {
+                type: "Neighbor",
+                theirShare: "My kids are driving me crazy today. I love them but sometimes I just need a break.",
+                theirLevel: 5,
+                responses: [
+                    { 
+                        text: "Kids will be kids!", 
+                        level: 1, 
+                        correct: false,
+                        feedback: "This cliché (Level 1) doesn't match their emotional honesty (Level 5) or share anything personal."
+                    },
+                    { 
+                        text: "I hear you. Some days I lock myself in the bathroom just for five minutes of peace. Parenting is exhausting.", 
+                        level: 6, 
+                        correct: true,
+                        feedback: "Good Match + 1! You matched their frustration (Level 5) and added specific personal detail (Level 6)."
+                    },
+                    { 
+                        text: "How old are your kids again?", 
+                        level: 0, 
+                        correct: false,
+                        feedback: "Questions don't reveal anything about you. Share your own experience instead."
+                    },
+                    { 
+                        text: "There's a good park down the street if you need to tire them out.", 
+                        level: 2, 
+                        correct: false,
+                        feedback: "Offering advice (Level 2) doesn't match their emotional sharing (Level 5)."
+                    }
+                ]
+            },
+            {
+                type: "Support Group",
+                theirShare: "I've been sober for six months now, but lately the cravings have been really intense.",
+                theirLevel: 8,
+                responses: [
+                    { 
+                        text: "Six months is amazing! Keep going!", 
+                        level: 0, 
+                        correct: false,
+                        feedback: "Encouragement is supportive but doesn't share your experience or match their vulnerability."
+                    },
+                    { 
+                        text: "The six-month mark was really hard for me too. I remember feeling like I was barely holding on some days, but it does get easier.", 
+                        level: 9, 
+                        correct: true,
+                        feedback: "Excellent Match + 1! You matched their vulnerable disclosure (Level 8) with your own deep experience (Level 9)."
+                    },
+                    { 
+                        text: "Have you tried meditation or exercise?", 
+                        level: 0, 
+                        correct: false,
+                        feedback: "Offering suggestions doesn't reveal anything personal or match their emotional vulnerability."
+                    },
+                    { 
+                        text: "Cravings are a normal part of recovery.", 
+                        level: 2, 
+                        correct: false,
+                        feedback: "This generalizes (Level 2) instead of matching their personal struggle (Level 8)."
+                    }
+                ]
+            },
+            {
+                type: "Old Friend",
+                theirShare: "Remember when we used to stay up all night talking in college? I miss having friends like that.",
+                theirLevel: 7,
+                responses: [
+                    { 
+                        text: "Yeah, those were good times.", 
+                        level: 3, 
+                        correct: false,
+                        feedback: "This minimal response (Level 3) doesn't match their emotional vulnerability about loneliness (Level 7)."
+                    },
+                    { 
+                        text: "I miss that too. Honestly, I've been feeling pretty lonely lately. Adult friendships are so much harder.", 
+                        level: 8, 
+                        correct: true,
+                        feedback: "Perfect Match + 1! You matched their nostalgia and implied loneliness (Level 7) with current vulnerability (Level 8)."
+                    },
+                    { 
+                        text: "We should hang out more often!", 
+                        level: 2, 
+                        correct: false,
+                        feedback: "This suggestion (Level 2) doesn't match their emotional sharing about missing deep connection (Level 7)."
+                    },
+                    { 
+                        text: "College was definitely different.", 
+                        level: 2, 
+                        correct: false,
+                        feedback: "This vague agreement (Level 2) doesn't match their emotional vulnerability (Level 7)."
+                    }
+                ]
+            },
+            {
+                type: "Therapy Group",
+                theirShare: "I realized this week that I've never felt truly safe in any relationship. It's scary to admit that.",
+                theirLevel: 9,
+                responses: [
+                    { 
+                        text: "That's a really important insight.", 
+                        level: 2, 
+                        correct: false,
+                        feedback: "While validating, this response (Level 2) doesn't match their deep vulnerability (Level 9)."
+                    },
+                    { 
+                        text: "Thank you for sharing that. I relate so much - I'm starting to see how my fear of abandonment has shaped every relationship I've had.", 
+                        level: 10, 
+                        correct: true,
+                        feedback: "Excellent Match + 1! You matched their deep vulnerability (Level 9) with your own core fear (Level 10)."
+                    },
+                    { 
+                        text: "Safety in relationships is really important.", 
+                        level: 3, 
+                        correct: false,
+                        feedback: "This general statement (Level 3) doesn't match their personal, vulnerable disclosure (Level 9)."
+                    },
+                    { 
+                        text: "How does that realization make you feel?", 
+                        level: 0, 
+                        correct: false,
+                        feedback: "In Match + 1, we share our own experience rather than asking questions about theirs."
+                    }
+                ]
+            }
+        ];
+
+        let currentScenarioIndex = 0;
+        let hasAnswered = false;
+
+        // Page navigation
+        function showPage(pageIndex) {
+            const pages = document.querySelectorAll('.page');
+            const pills = document.querySelectorAll('.nav-pill');
+            
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === pageIndex);
+            });
+            
+            pills.forEach((pill, index) => {
+                pill.classList.toggle('active', index === pageIndex);
+            });
+
+            // Reset practice if going to practice page
+            if (pageIndex === 1) {
+                resetPractice();
+            }
+            
+            // Load saved topics if going to topics page
+            if (pageIndex === 2) {
+                loadSavedTopics();
+            }
+        }
+
+        // Save personal topics to memory (Note: localStorage not available in Claude artifacts)
+        const savedTopics = {};
+        
+        function saveTopics() {
+            const textareas = document.querySelectorAll('.personal-topics');
+            textareas.forEach((textarea, index) => {
+                savedTopics[`level-${index}`] = textarea.value;
+            });
+        }
+
+        function loadSavedTopics() {
+            const textareas = document.querySelectorAll('.personal-topics');
+            textareas.forEach((textarea, index) => {
+                if (savedTopics[`level-${index}`]) {
+                    textarea.value = savedTopics[`level-${index}`];
+                }
+            });
+        }
+
+        // Auto-save topics as user types
+        document.addEventListener('input', (e) => {
+            if (e.target.classList.contains('personal-topics')) {
+                saveTopics();
+            }
+        });
+
+        // Toggle scale items
+        function toggleScale(element) {
+            // Remove active from others
+            document.querySelectorAll('.scale-item').forEach(item => {
+                if (item !== element) {
+                    item.classList.remove('active');
+                }
+            });
+            // Toggle current
+            element.classList.toggle('active');
+        }
+
+        // Load scenario
+        function loadScenario() {
+            const scenario = scenarios[currentScenarioIndex];
+            
+            document.getElementById('scenarioType').textContent = scenario.type;
+            document.getElementById('theirShare').textContent = scenario.theirShare;
+            document.getElementById('currentScenario').textContent = currentScenarioIndex + 1;
+            document.getElementById('totalScenarios').textContent = scenarios.length;
+            
+            // Shuffle responses for variety
+            const shuffled = [...scenario.responses].sort(() => Math.random() - 0.5);
+            
+            // Load response options
+            const optionsContainer = document.getElementById('responseOptions');
+            optionsContainer.innerHTML = '';
+            
+            shuffled.forEach((response, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'response-btn';
+                btn.innerHTML = `
+                    <span class="response-level">Level ${response.level || '?'}</span>
+                    <p>${response.text}</p>
+                `;
+                btn.onclick = () => selectResponse(response, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Reset state
+            hasAnswered = false;
+            document.getElementById('feedback').classList.remove('show');
+            document.getElementById('nextBtn').style.display = 'none';
+            
+            // Update progress
+            updateProgress();
+        }
+
+        // Handle response selection
+        function selectResponse(response, button) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            // Mark correct/incorrect
+            const buttons = document.querySelectorAll('.response-btn');
+            buttons.forEach(btn => {
+                const responseText = btn.querySelector('p').textContent;
+                const matchingResponse = scenarios[currentScenarioIndex].responses.find(r => r.text === responseText);
+                
+                if (matchingResponse) {
+                    if (matchingResponse.correct) {
+                        btn.classList.add('correct');
+                    } else {
+                        btn.classList.add('incorrect');
+                    }
+                }
+                
+                btn.style.pointerEvents = 'none';
+            });
+
+            // Show feedback
+            const feedbackDiv = document.getElementById('feedback');
+            feedbackDiv.innerHTML = `
+                <h4>${response.correct ? '✅ Excellent Match + 1!' : '❌ Not Quite Right'}</h4>
+                <p>${response.feedback}</p>
+                ${!response.correct ? `<p style="margin-top: 1rem;"><strong>Remember:</strong> Try to match their level (${scenarios[currentScenarioIndex].theirLevel}) and go one step deeper.</p>` : ''}
+            `;
+            feedbackDiv.classList.add('show');
+
+            // Show next button
+            if (currentScenarioIndex < scenarios.length - 1) {
+                document.getElementById('nextBtn').style.display = 'block';
+            } else {
+                // Show completion
+                setTimeout(showSummary, 2000);
+            }
+        }
+
+        // Next scenario
+        function nextScenario() {
+            currentScenarioIndex++;
+            loadScenario();
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = ((currentScenarioIndex + 1) / scenarios.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Show summary
+        function showSummary() {
+            document.getElementById('practiceCard').style.display = 'none';
+            document.getElementById('summaryCard').style.display = 'block';
+        }
+
+        // Reset practice
+        function resetPractice() {
+            currentScenarioIndex = 0;
+            hasAnswered = false;
+            document.getElementById('practiceCard').style.display = 'block';
+            document.getElementById('summaryCard').style.display = 'none';
+            loadScenario();
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            loadScenario();
+        });
+    </script>
+</body>
+</html>
